@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oliver Nelson | Lawyer in Glasgow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <style>
+    :root{--bg:#08101f;--bg2:#112849;--gold:#c49a5b;--gold2:#ead7b9;--text:#14233b;--muted:#405067;--line:#dbe3ef;--soft:#f5f8fd}
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:"Outfit",sans-serif;color:var(--text);line-height:1.6;background:#fff}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;line-height:1.1} .container{width:min(1140px,92vw);margin:auto}
+    .header{position:fixed;inset:0 0 auto 0;z-index:20;background:rgba(8,16,31,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(234,215,185,.25)}
+    .head{min-height:74px;display:flex;align-items:center;justify-content:space-between}.brand{color:#fff;text-decoration:none;letter-spacing:1px;text-transform:uppercase;font-weight:700}.brand span{color:var(--gold2)}
+    .nav{display:flex;gap:18px}.nav a{color:#d8e4f8;text-decoration:none;font-size:.92rem}.nav a:hover{color:var(--gold2)}
+    .hero{padding:130px 0 86px;background:linear-gradient(100deg,rgba(8,16,31,.96),rgba(17,40,73,.82)),url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=80") center/cover;color:#f4f8ff}
+    .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}.kicker{display:inline-flex;gap:8px;padding:7px 12px;border-radius:99px;border:1px solid rgba(234,215,185,.45);color:var(--gold2);margin-bottom:16px;font-size:.84rem}
+    .hero h1{font-size:clamp(2.3rem,4.9vw,4.2rem);margin-bottom:12px}.hero p{color:#d9e5f8;max-width:56ch;margin-bottom:22px}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+    .btn.p{background:var(--gold);color:#15243d}.btn.g{border:1px solid rgba(255,255,255,.45);color:#fff}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:12px}.stat strong{display:block;color:#fff}
+    .hero-card{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)} .hero-card img{width:100%;height:100%;min-height:460px;object-fit:cover}
+    .float{position:absolute;background:#fff;color:var(--text);border-radius:12px;border:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 24px rgba(20,35,59,.16);font-size:.84rem}
+    .f1{top:16px;left:16px}.f2{right:16px;bottom:16px}.float i{color:var(--gold)}
+    .strip{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}.strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .pill{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:.88rem;color:#31435c}.pill i{color:var(--gold);margin-right:5px}
+    section{padding:88px 0}.top{margin-bottom:28px}.top h2{font-size:clamp(1.9rem,3.5vw,3rem);margin-bottom:8px}.top p{color:var(--muted)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 24px rgba(20,35,59,.07)}
+    .icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(196,154,91,.18);color:#8c652d;margin-bottom:10px}.card h3{font-size:1.45rem;margin-bottom:6px}.card p{color:var(--muted);font-size:.93rem}
+    .gallery{background:var(--soft)} .g-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.big,.small{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 16px 28px rgba(20,35,59,.15)}
+    .big img,.small img{width:100%;height:100%;object-fit:cover}.big{min-height:390px}.s-col{display:grid;gap:14px}.small{min-height:188px}.ov{position:absolute;inset:auto 0 0 0;padding:14px;color:#fff;background:linear-gradient(180deg,transparent,rgba(8,16,31,.82))}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.panel p{color:var(--muted);margin-bottom:10px}
+    .checks{list-style:none;display:grid;gap:8px}.checks li{display:flex;gap:8px;align-items:center}.checks i{color:#8c652d}
+    .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mosaic img{border-radius:14px;min-height:190px;object-fit:cover;width:100%}.mosaic img:first-child{grid-column:1/-1;min-height:220px}
+    .process{background:linear-gradient(135deg,var(--bg),var(--bg2));color:#eef4ff}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px}.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:var(--bg);font-weight:700;margin-bottom:8px}
+    .step h3{font-size:1.3rem;margin-bottom:4px}.step p{color:#d6e2f5;font-size:.9rem}
+    .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quote{border:1px solid var(--line);border-radius:14px;padding:18px}.stars{color:#be8a3f;margin-bottom:8px}.quote p{color:#2a3d57;font-size:.93rem;margin-bottom:8px}
+    .cta{padding:54px 0}.box{border-radius:18px;padding:40px;background:linear-gradient(100deg,rgba(8,16,31,.96),rgba(8,16,31,.72)),url("https://images.unsplash.com/photo-1416339698674-4f118dd3388b?auto=format&fit=crop&w=1600&q=80") center/cover;color:#fff}
+    .box h2{font-size:clamp(2rem,3.7vw,3rem);margin-bottom:8px}.box p{color:#d9e5f8;margin-bottom:16px}
+    .contact{background:var(--soft)} .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px} .list{list-style:none;display:grid;gap:10px}.list li{display:flex;gap:8px;align-items:center;color:#263952}.list i{color:#8c652d}
+    .list a{text-decoration:none;color:#12284a;font-weight:600}.map{width:100%;min-height:300px;border:0;border-radius:12px}
+    .foot{background:#070d1a;color:#d1ddef;padding:24px 0}.foot-in{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}.social{display:flex;gap:10px}.social a{color:#d1ddef;border:1px solid rgba(209,221,239,.38);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;text-decoration:none}
+    .reveal{opacity:0;transform:translateY(16px);transition:.55s}.reveal.show{opacity:1;transform:translateY(0)}
+    @media (max-width:1040px){.hero-grid,.g-grid,.about-grid,.c-grid{grid-template-columns:1fr}.services,.quotes{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:760px){.nav{display:none}.stats,.strip-grid,.services,.quotes,.steps{grid-template-columns:1fr}.hero-card img{min-height:360px}.mosaic{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container head">
+      <a class="brand" href="#home">Oliver <span>Nelson</span></a>
+      <nav class="nav">
+        <a href="#services">Practice Areas</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="kicker"><i class="fa-solid fa-scale-balanced"></i> Legal Representation | Glasgow, United Kingdom</span>
+          <h1>Strategic Legal Counsel with Professional Precision</h1>
+          <p>Oliver Nelson provides trusted legal representation for individuals and businesses with clear advice, thorough preparation, and confident advocacy.</p>
+          <div class="btns">
+            <a class="btn p" href="#contact"><i class="fa-solid fa-calendar-check"></i> Schedule Consultation</a>
+            <a class="btn g" href="mailto:0livernelson@rightway.icu"><i class="fa-solid fa-envelope"></i> Email Oliver</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>10+</strong><span>Years Experience</span></div>
+            <div class="stat"><strong>350+</strong><span>Clients Served</span></div>
+            <div class="stat"><strong>96%</strong><span>Satisfaction</span></div>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <img src="https://www.youstudy.com/gallery/blog/post/all-you-need-to-know-about-law.jpg" alt="Professional lawyer portrait" />
+          <div class="float f1"><i class="fa-solid fa-gavel"></i><span>Litigation Ready</span></div>
+          <div class="float f2"><i class="fa-solid fa-shield-halved"></i><span>Client-First Strategy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container strip-grid reveal">
+        <div class="pill"><i class="fa-solid fa-landmark"></i> UK Legal Standards</div>
+        <div class="pill"><i class="fa-solid fa-file-circle-check"></i> Strong Documentation</div>
+        <div class="pill"><i class="fa-solid fa-comments"></i> Clear Communication</div>
+        <div class="pill"><i class="fa-solid fa-user-shield"></i> Confidential Service</div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="top reveal"><h2>Practice Areas</h2><p>Focused services for private, family, and commercial legal matters.</p></div>
+        <div class="services">
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-briefcase"></i></div><h3>Corporate Law</h3><p>Business structuring, governance, compliance, and advisory support.</p></article>
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-file-signature"></i></div><h3>Contract Disputes</h3><p>Contract review, negotiation strategy, and dispute representation.</p></article>
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-people-roof"></i></div><h3>Family Law</h3><p>Guidance for divorce, custody, and family legal arrangements.</p></article>
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-house-chimney-user"></i></div><h3>Property Law</h3><p>Support for leases, transactions, and property legal issues.</p></article>
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-scale-balanced"></i></div><h3>Litigation</h3><p>Prepared representation for negotiation and court matters.</p></article>
+          <article class="card reveal"><div class="icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Legal Advisory</h3><p>Preventive legal planning to reduce risk and protect interests.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="top reveal"><h2>Professional Environment</h2><p>More legal imagery to give the site a premium and trustworthy look.</p></div>
+        <div class="g-grid">
+          <article class="big reveal">
+            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1400&q=80" alt="Law office meeting room" />
+            <div class="ov"><h3>Case Strategy Meetings</h3><p>Structured planning for stronger outcomes.</p></div>
+          </article>
+          <div class="s-col">
+            <article class="small reveal"><img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80" alt="Legal documents and gavel" /><div class="ov"><h3>Legal Drafting</h3></div></article>
+            <article class="small reveal"><img src="https://images.unsplash.com/photo-1436450412740-6b988f486c6b?auto=format&fit=crop&w=900&q=80" alt="Court building" /><div class="ov"><h3>Court Advocacy</h3></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <article class="panel reveal">
+          <div class="top"><h2>About Oliver Nelson</h2><p>A Glasgow-based lawyer focused on practical legal outcomes, direct communication, and disciplined case preparation.</p></div>
+          <p>Clients receive support from first consultation to final resolution, with strategy tailored to each case.</p>
+          <ul class="checks">
+            <li><i class="fa-solid fa-check"></i> Tailored legal strategy</li>
+            <li><i class="fa-solid fa-check"></i> Honest and timely updates</li>
+            <li><i class="fa-solid fa-check"></i> Strong negotiation and litigation approach</li>
+            <li><i class="fa-solid fa-check"></i> Service in Glasgow and nearby areas</li>
+          </ul>
+        </article>
+        <div class="mosaic reveal">
+          <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80" alt="Law library shelves" />
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Scales of justice" />
+          <img src="https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&w=900&q=80" alt="Professional legal handshake" />
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="container">
+        <div class="top reveal"><h2>How Cases Are Managed</h2><p>Clear process from consultation to resolution.</p></div>
+        <div class="steps">
+          <article class="step reveal"><div class="num">1</div><h3>Consultation</h3><p>Understand your issue and legal options.</p></article>
+          <article class="step reveal"><div class="num">2</div><h3>Assessment</h3><p>Review facts, risks, and strategic direction.</p></article>
+          <article class="step reveal"><div class="num">3</div><h3>Representation</h3><p>Handle negotiations and court where needed.</p></article>
+          <article class="step reveal"><div class="num">4</div><h3>Resolution</h3><p>Secure outcomes and next-step guidance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="top reveal"><h2>Client Feedback</h2><p>Professional service and dependable legal support.</p></div>
+        <div class="quotes">
+          <article class="quote reveal"><div class="stars"><i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i></div><p>"Direct and professional from start to finish. Excellent legal guidance."</p><strong>Commercial Client, Glasgow</strong></article>
+          <article class="quote reveal"><div class="stars"><i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i></div><p>"Strong communication and clear advice at every stage of my case."</p><strong>Private Client, Scotland</strong></article>
+          <article class="quote reveal"><div class="stars"><i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i> <i class="fa-solid fa-star"></i></div><p>"Prepared, honest, and very effective representation."</p><strong>Family Law Client</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="box reveal">
+          <h2>Need Legal Support in Glasgow?</h2>
+          <p>Book a confidential consultation with Oliver Nelson and discuss your case with a clear legal plan.</p>
+          <a class="btn p" href="#contact"><i class="fa-solid fa-arrow-right"></i> Start Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="top reveal"><h2>Contact The Office</h2><p>Inquiries are handled promptly and confidentially.</p></div>
+        <div class="c-grid">
+          <article class="panel reveal">
+            <h3>Office Information</h3>
+            <ul class="list">
+              <li><i class="fa-solid fa-user-tie"></i> Oliver Nelson, Lawyer</li>
+              <li><i class="fa-solid fa-location-dot"></i> Glasgow, United Kingdom</li>
+              <li><i class="fa-solid fa-envelope"></i> <a href="mailto:0livernelson@rightway.icu">0livernelson@rightway.icu</a></li>
+              <li><i class="fa-solid fa-clock"></i> Monday to Friday: 9:00 AM - 6:00 PM</li>
+            </ul>
+          </article>
+          <article class="panel reveal">
+            <h3>Office Location</h3>
+            <iframe class="map" src="https://www.google.com/maps?q=Glasgow%2C%20United%20Kingdom&output=embed" title="Map of Glasgow, United Kingdom" loading="lazy"></iframe>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot-in">
+      <p>&copy; <span id="year"></span> Oliver Nelson. All rights reserved.</p>
+      <div class="social">
+        <a href="#home" aria-label="Top"><i class="fa-solid fa-arrow-up"></i></a>
+        <a href="mailto:0livernelson@rightway.icu" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#contact" aria-label="Contact"><i class="fa-solid fa-address-book"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    items.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i * 35, 200)}ms`; io.observe(el); });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
